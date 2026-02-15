@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ezhy - Your AI Friend</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #fcf9f2;
+      overflow-x: hidden;
+      margin: 0;
+    }
+    
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* --- Vibrant Nature Background --- */
+    .nature-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      /* Richer, more colorful sky gradient */
+      background: linear-gradient(to bottom, #87ceeb 0%, #ffccaa 60%, #ff8c00 100%);
+      overflow: hidden;
+    }
+
+    /* Magical Glow / Sun Rays */
+    .sun-rays {
+      position: absolute;
+      top: -200px;
+      left: -200px;
+      width: 1200px;
+      height: 1200px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, rgba(254, 215, 170, 0.3) 40%, transparent 70%);
+      filter: blur(60px);
+      animation: pulse 8s infinite alternate ease-in-out;
+    }
+
+    /* Glowing Particles */
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #fff;
+      opacity: 0.6;
+      animation: float-particle 10s infinite linear;
+    }
+
+    /* River with more saturated colors */
+    .river {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 150%;
+      height: 28vh;
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      opacity: 0.5;
+      filter: blur(1px);
+      border-radius: 45% 45% 0 0;
+      animation: wave 12s infinite ease-in-out;
+    }
+    
+    .river-shine {
+      position: absolute;
+      bottom: 8vh;
+      left: 0;
+      width: 200%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
+      animation: riverFlow 6s infinite linear;
+    }
+
+    /* Trees with more variety in green and orange */
+    .tree {
+      position: absolute;
+      bottom: 15vh;
+      border-radius: 50% 50% 20% 20%;
+      transform-origin: bottom center;
+      animation: sway 7s infinite ease-in-out;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .tree-1 { width: 140px; height: 320px; background: #065f46; left: -2%; animation-delay: 0s; }
+    .tree-2 { width: 180px; height: 380px; background: #064e3b; left: 10%; animation-delay: 1.5s; }
+    .tree-3 { width: 110px; height: 240px; background: #059669; right: 5%; animation-delay: 3s; }
+    .tree-4 { width: 150px; height: 290px; background: #10b981; right: 20%; animation-delay: 1s; }
+    .tree-5 { width: 100px; height: 210px; background: #f97316; left: 35%; animation-delay: 2s; opacity: 0.7; }
+
+    /* Flowers in the grass */
+    .flower {
+      position: absolute;
+      bottom: 12vh;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255,255,255,0.5);
+      animation: pulse-flower 4s infinite alternate;
+    }
+    .flower-p { background: #ec4899; }
+    .flower-y { background: #fbbf24; }
+    .flower-b { background: #60a5fa; }
+
+    /* Falling Leaves */
+    .leaf {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px 12px;
+      opacity: 0.6;
+      animation: fall 12s infinite linear;
+    }
+
+    @keyframes pulse {
+      from { opacity: 0.4; transform: scale(1) translate(0, 0); }
+      to { opacity: 0.8; transform: scale(1.2) translate(50px, 20px); }
+    }
+
+    @keyframes pulse-flower {
+      from { transform: scale(0.8); filter: brightness(1); }
+      to { transform: scale(1.2); filter: brightness(1.5); }
+    }
+
+    @keyframes float-particle {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      20% { opacity: 0.6; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: translateX(-8%) translateY(0) rotate(-0.5deg); }
+      50% { transform: translateX(-4%) translateY(15px) rotate(0.5deg); }
+    }
+
+    @keyframes riverFlow {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0%); }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-15vh) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(115vh) translateX(150px) rotate(720deg); opacity: 0; }
+    }
+
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.04;
+      background-image: radial-gradient(#ea580c 1px, transparent 1px);
+      background-size: 25px 25px;
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "@google/genai": "https://esm.sh/@google/genai@^1.41.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="text-slate-800">
+  <!-- Nature Background Elements -->
+  <div class="nature-bg">
+    <div class="sun-rays"></div>
+    
+    <!-- Magical Particles -->
+    <div class="particle" style="left: 15%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 45%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 75%; animation-delay: 6s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 8s;"></div>
+
+    <div class="river"></div>
+    <div class="river-shine"></div>
+    
+    <!-- Trees -->
+    <div class="tree tree-1"></div>
+    <div class="tree tree-2"></div>
+    <div class="tree tree-3"></div>
+    <div class="tree tree-4"></div>
+    <div class="tree tree-5"></div>
+
+    <!-- Flowers -->
+    <div class="flower flower-p" style="left: 8%; bottom: 14vh;"></div>
+    <div class="flower flower-y" style="left: 22%; bottom: 16vh;"></div>
+    <div class="flower flower-b" style="right: 12%; bottom: 13vh;"></div>
+    <div class="flower flower-p" style="right: 28%; bottom: 15vh;"></div>
+
+    <!-- Leaves -->
+    <div class="leaf" style="left: 15%; background: #f97316; animation-delay: 0s;"></div>
+    <div class="leaf" style="left: 40%; background: #fbbf24; animation-delay: 4s;"></div>
+    <div class="leaf" style="left: 65%; background: #ec4899; animation-delay: 2s;"></div>
+    <div class="leaf" style="left: 85%; background: #34d399; animation-delay: 7s;"></div>
+    <div class="leaf" style="left: 5%; background: #f87171; animation-delay: 9s;"></div>
+  </div>
+  <div class="bg-pattern"></div>
+
+  <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
