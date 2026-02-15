@@ -1,1 +1,1 @@
-
+Ezhy is an innovative AI assistant that automatically adapts answer complexity based on user age. Utilizing cutting-edge Google Gemini API technology, Ezhy provides safe and educational interactions for children, teenagers, and adults.
